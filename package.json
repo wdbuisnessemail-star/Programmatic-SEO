@@ -1,0 +1,27 @@
+{
+  "name": "nordmex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "test": "node --test \"tests/*.test.js\"",
+    "validate": "node scripts/validate-csv.js",
+    "import-pseo": "node scripts/import-pseo.js",
+    "report": "node scripts/generate-report.js",
+    "prebuild": "npm run test && npm run validate",
+    "build": "astro build",
+    "postbuild": "node scripts/check-links.js && node scripts/generate-report.js --post",
+    "preview": "astro preview",
+    "deploy": "wrangler deploy",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "brand": "node scripts/tools/make-brand-pngs.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
